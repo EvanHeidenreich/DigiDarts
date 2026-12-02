@@ -86,3 +86,4 @@ Generative AI tools may be used for drafting and code assistance but not for the
 | ClaudeAI | Team | Writing drafts/structures to edit | Generally OK | The team reviews and makes additions and changes. |
 | ClaudeAI | Evan | Assisting in Dart Detection with creating test cases and | Generally OK | Nick and Evan verify dart detection by running tests and confirming the detection showed the correct landing. |
 | ClaudeAI | Evan | Help validate math for calibration and board overlay | Generally OK | Verified with simple math calculations and the board overlay was equal to the actual Dartboard |
+| ClaudeAI | Evan | Final report: cross-checking requirement, component and test IDs across documents, drafting the traceability matrix, test-case table and README structure | Generally OK | The team reviews every reconciled ID, the matrix and all report text before tagging `cs5001-final`. |

@@ -1,3 +1,10 @@
+# DigiDarts Test Plan
+
+**Team:** Evan Heidenreich, Nicholas Rigg, Jacob Curtis
+**Advisor:** Dr. William Hawkins III
+
+Requirement IDs are those of the [Requirements Document](Requirements_Document.md) v0.2. Sections 1 to 5 group the Must requirements by quality category; [Section 6](#6-test-cases) lists a test case for every requirement (Must, Should and Could), and the [README traceability matrix](../../README.md#traceability-matrix) links each one to its design component.
+
 # Must Requirements by Category
 
 ## 1. Functionality
@@ -143,3 +150,38 @@ Usability because they involve both system capabilities and how users
 interact with the system. NFR-03 is categorized under Functionality
 because it describes required system behavior, although it is
 specifically a security requirement.
+
+------------------------------------------------------------------------
+
+## 6. Test Cases
+
+Levels: **Unit** (automated pytest, no hardware), **Integration** (two or more components, may use recorded frames), **System** (full rig on the Board), **Usability** (observed users), **Inspection** (review of code, config or screen). Status is as of 2026-12-01.
+
+| Test ID | Requirement | Level | Procedure | Pass criterion | Status |
+| ------- | ----------- | ----- | --------- | -------------- | ------ |
+| TC-01 | REQ-01 | System | Throw 50 darts across the Board; timestamp the moment each dart comes to rest (from video) and the moment the Dart Detector emits its DartDetection. | Every dart detected exactly once, each within 2.0 s. | Planned |
+| TC-02 | REQ-02 | System | Throw the 200-Throw set covering all 20 numbers, singles, doubles, triples and both bulls under the LED ring; compare reported Segment with the hand-recorded truth. | At least 190 of 200 (95%) correct. | Planned |
+| TC-03 | REQ-02 | Unit | `computer_vision/tests/test_scoring.py`: every segment and ring, segment boundary sides, bulls, labels, calibration round trip. | All tests pass. | Automated, passing |
+| TC-04 | REQ-01, REQ-10 | Unit | `computer_vision/tests/test_detector.py`: tip found at the steel point on synthetic frames, flight direction, camera pose, calibration resize and round trip. | All tests pass. | Automated, passing |
+| TC-05 | REQ-03 | Unit | Feed scripted ScoredDarts to Game Logic for 501 and 301 with 1 to 4 Players: AC-1.1, AC-1.2, AC-1.3 (bust), double-out Checkout, and manual Turn advance. | Remaining scores, Bust and winner match the expected values in every script. | Planned |
+| TC-06 | REQ-04 | Unit | Scripted Cricket Games for 2 to 4 Players: marks on 15-20 and bull, closing at three marks, scoring on closed numbers. | Marks, points and winner match expected values. | Planned |
+| TC-07 | REQ-05 | Unit | Scripted Around the World Games for 1 to 4 Players, including misses and hits on the wrong number. | A Player advances only on a hit of the current number. | Planned |
+| TC-08 | REQ-06 | Integration | Through the User Interface, create, select and delete a Player; start a Game as a Guest; submit a blank name. | Profile operations persist in Supabase; Guest Game stores no stats; blank name returns 400. | Planned |
+| TC-09 | REQ-07 | Integration | With 4 browser clients on `/ws`, inject 50 ScoredDarts and log the receipt time of each state snapshot on each client. | Every client receives every update within 1.0 s. | Planned |
+| TC-10 | REQ-08 | Integration | Mid-Turn, correct the last Throw and separately undo it; count taps. | At most 3 taps; Game state equals a replay of the corrected Throws. | Planned |
+| TC-11 | REQ-09 | Integration | Play 3 scripted Games; compare three-dart average, win count and Checkout percentage on the stats page with hand calculations; resend one `throw_id`. | Stats match; the resent Throw is stored once. | Planned |
+| TC-12 | REQ-10 | System | Three Hosts each run guided Calibration from a cold start using the four-landmark procedure. | Each finishes in 5 minutes or less and sees a pass/fail result. | Planned |
+| TC-13 | REQ-11 | System | After 20 Turns, remove the darts and time the advance to the next Player. | Advance within 3 s in all 20 trials; no advance while a dart remains. | Planned |
+| TC-14 | REQ-12 | System | Cut power to the Board Controller after Turn N of a Game; restart. | Game restores with all N completed Turns. | Planned |
+| TC-15 | REQ-13 | System | Start a Game, then leave the system idle. | LEDs turn on at Game start and off after 10 minutes idle. | Planned |
+| TC-16 | REQ-14 | Integration | Unplug one camera, delete the Calibration file, and block network access in turn. | Matching warning shown within 5 s and reported by `GET /api/status`. | Planned |
+| TC-17 | REQ-15 | Integration | Inject a DartDetection with Confidence 0.85 and one with camera disagreement; confirm one and correct the other. | No points applied until confirmed; `retrain/<throw_id>.png` and `.json` written for both. | Planned |
+| TC-18 | NFR-01 | System | 100 Throws with 4 clients connected; measure rest-to-display time. | 95th percentile at or below 2.0 s. | Planned |
+| TC-19 | NFR-02 | Integration | Load-test the Local API non-vision endpoints with 4 concurrent clients for 10 minutes. | 95th percentile response at or below 200 ms. | Planned |
+| TC-20 | NFR-03 | Integration | Call every state-changing endpoint with no token, an expired token and a valid token. | 401 without a valid token; success with one. | Planned |
+| TC-21 | NFR-04 | Inspection | Review the Dart Detector frame handling and capture network traffic during a 30-minute Game. | No frame data leaves the local network; no frame file older than 60 s with debug off. | Planned |
+| TC-22 | NFR-05 | System | Run ten 3-hour Sessions of mixed Games. | At least 9 of 10 complete with no crash or unrecoverable fault. | Planned |
+| TC-23 | NFR-06 | System | Unplug and replug one camera mid-Game, 10 times. | Detection resumes within 10 s each time without restarting the Game. | Planned |
+| TC-24 | NFR-07 | Usability | Five first-time users are asked to start a two-Player 501 Game without help. | At least 4 of 5 succeed in 90 s or less. | Planned |
+| TC-25 | NFR-08 | Inspection | Measure on a 1080p display: current-score font size and touch-target size. | Score text at least 48 px; every touch target at least 44 px. | Planned |
+
