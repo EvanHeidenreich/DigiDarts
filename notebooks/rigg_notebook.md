@@ -1,4 +1,4 @@
-# Design Notebook: Dominic Torio
+# Design Notebook: Nicholas Rigg
 
 ## DigiDarts Project – CS5001 Final Design Reports
 
