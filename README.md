@@ -312,4 +312,4 @@ Full licensing and AI-use disclosure: [Ethics Statement](Documents/Essays/Ethics
 | ------ | --------------- | ------------------ | ------- | ------------------------------------ |
 | Evan Heidenreich | [heidenreich_notebook.md](notebooks/heidenreich_notebook.md) | 49 | 19 | Repository setup, Docker/FastAPI backend, dev container, uv environment, computer-vision pipeline, advisor feedback record, final report |
 | Nicholas Rigg | [rigg_notebook.md](notebooks/rigg_notebook.md) | 47 | 4 | User stories and use cases, test plan, biographies |
-| Jacob Curtis | [curtis_notebook.md](notebooks/curtis_notebook.md) | 50 | 7 | D0 diagrams, Requirements Document, Technical Specification, Ethics Statement, optical-flow and background-subtraction experiments |
+| Jacob Curtis | [curtis_notebook.md](notebooks/curtis_notebook.md) | 56.5 | 7 | D0 diagrams, Requirements Document, Technical Specification, Ethics Statement, optical-flow and background-subtraction experiments |
